@@ -20,7 +20,7 @@ exports.createOrder = async (req, res) => {
     const userId = req.user.id;
     console.log(userId);
 
-    const { shippingAddress, paymentGateway } = req.body;
+    const { shippingAddress, paymentGateway, transactionId } = req.body;
     console.log(shippingAddress, paymentGateway);
 
     if (!shippingAddress || !paymentGateway) {
@@ -100,7 +100,9 @@ exports.createOrder = async (req, res) => {
       },
       paymentDetails: {
         gateway: paymentGateway,
+        transactionId: transactionId || null,
         status: paymentGateway === "cod" ? "pending" : "pending",
+        paidAt: paymentGateway !== "cod" ? new Date() : null, // Sets current timestamp if paid digitally
       },
     });
 

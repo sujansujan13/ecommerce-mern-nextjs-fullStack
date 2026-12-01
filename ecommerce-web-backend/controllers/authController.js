@@ -68,6 +68,13 @@ exports.login = async (req, res) => {
   try {
     const { email, password } = req.body;
 
+    // ❌ Missing validation
+    if (!email || !password) {
+      return res.status(400).json({
+        message: "Email and password are required",
+      });
+    }
+
     const user = await User.findOne({ email }).select("+password");
     // this comparePassword is from the model
     //doesn't import -> Because Mongoose does this internally:
@@ -88,7 +95,7 @@ exports.login = async (req, res) => {
     setRefreshCookie(res, refreshToken);
 
     res.json({
-      sucess: true,
+      success: true,
       accessToken,
       user: {
         id: user._id,

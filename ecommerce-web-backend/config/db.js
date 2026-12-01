@@ -13,6 +13,11 @@ const connectDB = async () => {
   }
 };
 
+export const disconnectDB = async () => {
+  await mongoose.connection.close();
+  console.log("🔌 MongoDB connection closed gracefully");
+};
+
 // When you use module.exports = connectDB;, you are exporting the entire function itself, not the result of running it.
 // So write connectDB instead of connectDB()
-module.exports = connectDB;
+module.exports = { connectDB, disconnectDB };

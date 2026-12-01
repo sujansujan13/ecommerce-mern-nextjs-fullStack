@@ -8,6 +8,7 @@ import { getCategoryFromPath } from "./getCategoryFromPath";
 import { useAuth } from "../context/AuthProvider";
 import UserIConCom from "./UserIConCom";
 import SearchDialog from "./SearchDialog";
+import { useCart } from "../context/cartContext";
 
 export default function Navbar() {
   const { user, loading, logout } = useAuth();
@@ -17,6 +18,8 @@ export default function Navbar() {
   const [searchQuery, setSearchQuery] = useState("");
   const [results, setResults] = useState([]);
   const [Loading, setLoading] = useState(true);
+  // to show number notification after adding products to cart
+  const { cartItems } = useCart();
 
   const navlinks = [
     { label: "Home", href: "/", iconName: "house" },
@@ -75,8 +78,6 @@ export default function Navbar() {
     await logout();
     router.push("/");
   };
-
-  const itemCount: number = 0; // to be replaced after orderContext or cartContext
 
   return (
     <nav className=" fixed top-0 z-50 w-full border-b border-background/40 bg-background  ">
@@ -145,16 +146,16 @@ export default function Navbar() {
             <Link href={user ? "/checkout" : "/login?redirect=/cart"}>
               <Button
                 variant={"ghost"}
-                aria-label={`Shopping cart, ${itemCount} item${itemCount !== 1 ? "s" : " "}`}
+                aria-label={`Shopping cart, ${cartItems} item${cartItems.length !== 1 ? "s" : " "}`}
                 className="relative"
               >
                 <ShoppingCart
                   className="stroke-[#4b5563]"
                   style={{ height: "1.5rem", width: "1.5rem" }}
                 />
-                {itemCount > 0 && (
+                {cartItems.length > 0 && (
                   <span className="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">
-                    {itemCount}
+                    {cartItems.length}
                   </span>
                 )}
               </Button>

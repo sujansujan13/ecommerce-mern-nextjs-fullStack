@@ -10,11 +10,13 @@ type passwordProps = {
   value: string;
   label: string;
   onChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
+  disabled?: boolean;
 };
 export default function PasswordInput({
   id,
   placeholder,
   value,
+  disabled = false, //default
   label,
   onChange,
 }: passwordProps) {
@@ -39,6 +41,8 @@ export default function PasswordInput({
           onChange={onChange}
           className="pl-10 bg-[#FFE9E6] border-[#E0BFBB]  transition-all h-11 text-[16px] placeholder:text-[16px]"
           required
+          disabled={disabled}
+          minLength={8}
         />
         <button
           type="button"
